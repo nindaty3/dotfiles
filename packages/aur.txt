@@ -1,0 +1,12 @@
+# Пакеты из AUR
+yay-bin
+antigravity
+google-chrome
+zen
+obsidian-appimage
+discord-latest-bin
+android-studio
+mullvad-browser-bin
+atlauncher
+sober-bin
+ttf-ms-fonts

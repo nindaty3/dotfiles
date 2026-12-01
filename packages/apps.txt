@@ -1,0 +1,19 @@
+# Приложения из официальных репозиториев
+firefox
+telegram-desktop
+zed
+nautilus
+mpv
+qbittorrent
+gimp
+blender
+libreoffice-fresh
+steam
+prismlauncher
+protontricks
+wine
+mullvad-vpn
+mullvad-vpn-dinit
+flatpak
+git
+base-devel

@@ -1,0 +1,367 @@
+environment {
+    DISPLAY ":0"
+    DBUS_SESSION_BUS_ADDRESS "unix:path=/run/user/1000/bus"
+    XDG_CURRENT_DESKTOP "niri"
+    XDG_SESSION_TYPE "wayland"
+    PATH "/home/node/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/home/node/.local/bin"
+}
+
+spawn-at-startup "xwayland-satellite"
+spawn-at-startup "/home/node/bin/niri-portal-sync.sh"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup "nm-applet" "--indicator"
+spawn-at-startup "noctalia"
+
+binds {
+    // Переключение окна в плавающий режим и обратно (закрепить окно / видео / PiP)
+    Mod+V       { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+B { spawn "firefox"; }
+    Mod+O { spawn "obsidian"; }
+    Mod+T { spawn "kitty"; }
+    Mod+E { spawn "nautilus"; }
+    Mod+A { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Tab { spawn "noctalia-cli" "ipc" "call" "toggle" "home"; }
+    Mod+N { spawn "kitty" "--class" "tui-floating" "-e" "impala"; }
+    Mod+Shift+B { spawn "kitty" "--class" "tui-floating" "-e" "btop"; }
+    Mod+Q { close-window; }
+    // Вызов главного экрана Noctalia по нажатию Mod+Tab
+    Mod+P { spawn "noctalia-shell" "ipc" "call" "home" "toggle"; }
+
+    // Управление звуком (энкодер / колесико громкости и мультимедийные клавиши)
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up || wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down || wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "noctalia msg volume-mute || wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "noctalia msg mic-mute || wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+
+    // Скриншоты по клавише End и PrintScreen (интерактивный захват с выбором области)
+    End        { screenshot; }
+    Print      { screenshot; }
+    Alt+End    { screenshot-window; }
+    Alt+Print  { screenshot-window; }
+    Ctrl+End   { screenshot-screen; }
+    Ctrl+Print { screenshot-screen; }
+    Mod+F { fullscreen-window; }
+
+    // --- Навигация стрелочками ---
+    // Переключение между приложениями (окнами / колонками)
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+
+    // Переключение между рабочими столами
+    Mod+Up    { focus-workspace-up; }
+    Mod+Down  { focus-workspace-down; }
+
+    // Перемещение окон и колонок стрелочками
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+Up    { move-column-to-workspace-up; }
+    Mod+Ctrl+Down  { move-column-to-workspace-down; }
+
+    // Переключение между мониторами по Caps Lock (или Win + Caps Lock)
+    Caps_Lock     { focus-monitor-next; }
+    Mod+Caps_Lock { focus-monitor-next; }
+
+    // Перемещение окна/колонки на соседний монитор по Shift + Caps Lock
+    Shift+Caps_Lock     { move-column-to-monitor-next; }
+    Mod+Shift+Caps_Lock { move-column-to-monitor-next; }
+    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+
+    // --- Изменение размера окон и колонок (Resize) ---
+    // По клавишам Win + Alt + Стрелочки
+    Mod+Alt+Left  { set-column-width "-5%"; }
+    Mod+Alt+Right { set-column-width "+5%"; }
+    Mod+Alt+Down  { set-window-height "-5%"; }
+    Mod+Alt+Up    { set-window-height "+5%"; }
+
+    // Классические клавиши изменения размера (Win + Минус / Плюс)
+    Mod+Minus       { set-column-width "-5%"; }
+    Mod+Equal       { set-column-width "+5%"; }
+    Mod+Shift+Minus { set-window-height "-5%"; }
+    Mod+Shift+Equal { set-window-height "+5%"; }
+
+    // Быстрое переключение пресетов ширины (1/3, 1/2, 2/3) и высоты
+    Mod+R       { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-window-height; }
+
+    // Навигация внутри колонки (если несколько окон в одной колонке) по Win + Shift + Вверх/Вниз
+    Mod+Shift+Up   { focus-window-up; }
+    Mod+Shift+Down { focus-window-down; }
+
+    // --- Навигация колёсиком мыши ---
+    // Прокрутка между приложениями (окнами / колонками) по Win + Колёсико мыши
+    Mod+WheelScrollDown      cooldown-ms=150 { focus-column-right; }
+    Mod+WheelScrollUp        cooldown-ms=150 { focus-column-left; }
+
+    // Перемещение активной колонки влево/вправо по Win + Ctrl + Колёсико
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-right; }
+    Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-left; }
+
+    // Переключение между рабочими столами по Win + Shift + Колёсико мыши
+    Mod+Shift+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
+    Mod+Shift+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
+
+    // Перемещение активного окна/колонки на другой стол по Win + Ctrl + Shift + Колёсико
+    Mod+Ctrl+Shift+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Ctrl+Shift+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
+
+    // Горизонтальная прокрутка между приложениями по Win + колесико влево/вправо
+    Mod+WheelScrollRight      { focus-column-right; }
+    Mod+WheelScrollLeft       { focus-column-left; }
+
+    // Изменение размера окна колёсиком мыши по Win + Alt + Колёсико
+    Mod+Alt+WheelScrollDown       cooldown-ms=150 { set-column-width "-5%"; }
+    Mod+Alt+WheelScrollUp         cooldown-ms=150 { set-column-width "+5%"; }
+    Mod+Alt+Shift+WheelScrollDown cooldown-ms=150 { set-window-height "-5%"; }
+    Mod+Alt+Shift+WheelScrollUp   cooldown-ms=150 { set-window-height "+5%"; }
+
+    // --- Быстрое переключение столов по цифрам ---
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+
+    // Переключение прозрачности для активного окна (Win+Shift+O)
+    Mod+Shift+O { toggle-window-rule-opacity; }
+
+    // Быстрое управление Material You, VPN и обзором
+    Mod+Shift+T { spawn "noctalia" "msg" "theme-mode-toggle"; }
+    Mod+Shift+W { spawn "noctalia" "msg" "wallpaper-random"; }
+    Mod+W       { spawn "kitty" "--class" "tui-floating" "-e" "/home/node/bin/wallpaper-gallery.sh"; }
+    Mod+M       { spawn "/home/node/bin/mullvad-toggle.sh"; }
+    Mod+G       { toggle-overview; }
+    Mod+L       { spawn "noctalia" "msg" "session" "lock"; }
+}
+
+
+input {
+    keyboard {
+        xkb {
+            layout "us,ru"
+            options "grp:win_space_toggle"
+        }
+    }
+
+    touchpad {
+        // Включает естественную (инвертированную) прокрутку и жесты
+        natural-scroll
+
+        // Включает клик по касанию пальцем
+        tap
+
+        // (Опционально) Чувствительность тачпада от -1.0 до 1.0
+        // accel-speed 0.2
+    }
+
+    // Фокус следует за курсором мыши (переключение окон и мониторов без клика)
+    focus-follows-mouse
+}
+
+screenshot-path "~/Изображения/Screenshots/Screenshot_%Y-%m-%d_%H-%M-%S.png"
+
+cursor {
+    xcursor-theme "Premium"
+    xcursor-size 18
+    hide-when-typing
+    hide-after-inactive-ms 3000
+}
+
+prefer-no-csd
+
+// Закругленные стеклянные углы для всех окон
+window-rule {
+    geometry-corner-radius 16
+    clip-to-geometry true
+}
+
+// Плавающие системные окна и диалоги (не растягиваются в тайлинге)
+window-rule {
+    match app-id=r#"^(org\.pulseaudio\.pavucontrol|pavucontrol|blueman-manager|nm-connection-editor|org\.gnome\.Calculator|xdg-desktop-portal-gtk|polkit-gnome-authentication-agent-1)$"#
+    open-floating true
+}
+
+animations {
+    slowdown 1.15
+}
+
+blur {
+    passes 2
+    offset 3.0
+    noise 0.025
+    saturation 1.15
+}
+
+// Автоматический плавающий режим для "Картинка в картинке" (Picture-in-Picture)
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match app-id=r#"firefox$"# title="^Картинка в картинке$"
+    match app-id=r#"zen$"# title="^Picture-in-Picture$"
+    match app-id=r#"zen$"# title="^Картинка в картинке$"
+    match app-id=r#"google-chrome$"# title="^Picture in picture$"
+    match app-id=r#"google-chrome$"# title="^Картинка в картинке$"
+    match app-id=r#"chromium$"# title="^Picture in picture$"
+    match app-id=r#"chromium$"# title="^Картинка в картинке$"
+    match title="^Picture-in-Picture$"
+    match title="^Picture in picture$"
+    match title="^Картинка в картинке$"
+
+    open-floating true
+    default-floating-position x=32 y=32 relative-to="bottom-right"
+}
+
+// Liquid Glass эффект для Kitty
+window-rule {
+    match app-id="kitty"
+    draw-border-with-background false
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 1000; }
+    background-effect {
+        blur false
+        xray true
+        liquid-glass {
+            mode "liquid"
+            liquidity 0.8
+            refraction-strength 4.0
+            power-factor 3.5
+            refraction-power 1.5
+            glow-weight 0.0
+            edge-lighting 0.65
+            saturation 1.15
+            vibrancy 0.35
+            adaptive-dim 0.15
+            adaptive-boost 0.15
+            physical-refraction 0.0
+            lens-distortion 0.20
+            fringing 0.45
+        }
+    }
+}
+
+// Плавающее окно для Antigravity AGY
+window-rule {
+    match app-id="^agy-terminal$"
+    open-floating true
+    geometry-corner-radius 16
+    clip-to-geometry true
+    default-column-width { fixed 1100; }
+    default-window-height { fixed 720; }
+    draw-border-with-background false
+    background-effect {
+        blur false
+        xray true
+        liquid-glass {
+            mode "liquid"
+            liquidity 0.8
+            refraction-strength 4.0
+            power-factor 3.5
+            refraction-power 1.5
+            glow-weight 0.0
+            edge-lighting 0.65
+            saturation 1.15
+            vibrancy 0.35
+            adaptive-dim 0.15
+            adaptive-boost 0.15
+            physical-refraction 0.0
+            lens-distortion 0.20
+            fringing 0.45
+        }
+    }
+}
+
+layout {
+    // Отступы между окнами для эффекта парящих стеклянных плиток
+    gaps 14
+    center-focused-column "on-overflow"
+
+    // Пресеты ширины для быстрого переключения по Mod+R (1/3, 1/2, 2/3 ширины экрана)
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    // Акцентное кольцо фокуса (цвета подтягиваются из Material You в noctalia.kdl)
+    focus-ring {
+        width 2
+    }
+
+    border {
+        off
+    }
+
+    // Мягкая глубокая тень для эффекта парящего над обоями стекла
+    shadow {
+        on
+        softness 36
+        spread 2
+        offset x=0 y=8
+        color "#00000066"
+    }
+}
+
+// Скрытие личных приложений при шаринге экрана (скриншоты/стрим/звонки)
+window-rule {
+    match app-id=r#"^(org\.telegram\.desktop|obsidian|org\.keepassxc\.KeePassXC|Bitwarden)$"#
+    block-out-from "screencast"
+}
+
+// Компактные плавающие TUI-окна (impala по Mod+N, btop по Mod+Shift+B)
+window-rule {
+    match app-id="^tui-floating$"
+    open-floating true
+    draw-border-with-background false
+    default-column-width { fixed 960; }
+    default-window-height { fixed 680; }
+    background-effect {
+        blur false
+        xray true
+        liquid-glass {
+            mode "liquid"
+            liquidity 0.8
+            refraction-strength 4.0
+            power-factor 3.5
+            refraction-power 1.5
+            glow-weight 0.0
+            edge-lighting 0.65
+            saturation 1.15
+            vibrancy 0.35
+            adaptive-dim 0.15
+            adaptive-boost 0.15
+            physical-refraction 0.0
+            lens-distortion 0.20
+            fringing 0.45
+        }
+    }
+}
+
+// Мягкое матовое стекло для Nautilus, Obsidian и Zed (прозрачность можно переключить через Mod+Shift+O)
+window-rule {
+    match app-id=r#"^(org\.gnome\.Nautilus|obsidian|dev\.zed\.Zed)$"#
+    opacity 0.92
+    background-effect {
+        blur true
+        xray true
+    }
+}
+
+include "/home/node/.config/niri/noctalia.kdl"
+
+

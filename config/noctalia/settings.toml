@@ -1,0 +1,312 @@
+config_version = 16
+
+[backdrop]
+blur_intensity = 0.84999999999999998
+enabled = true
+tint_intensity = 0.20000000000000001
+
+[bar.default]
+background_opacity = 0.38
+border = "outline_variant"
+border_width = 1.0
+capsule = true
+capsule_border_width = 1.0
+capsule_opacity = 0.45000000000000001
+capsule_radius = 12.0
+center = [ "clock", "bar" ]
+compositor_blur = true
+end = [
+    "media",
+    "tray",
+    "notifications",
+    "clipboard",
+    "network",
+    "bluetooth",
+    "volume",
+    "brightness",
+    "control-center",
+    "session"
+]
+radius = 16
+shadow = true
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [
+    "desktop-widget-0000000000000001",
+    "desktop-widget-0000000000000002",
+    "desktop-widget-0000000000000003",
+    "desktop-widget-0000000000000004",
+    "desktop-widget-0000000000000006",
+    "desktop-widget-0000000000000007"
+]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 176.0
+    box_width = 336.0
+    cx = 1728.0
+    cy = 148.0
+    output = "DP-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 144.0
+    box_width = 336.0
+    cx = 1723.0
+    cy = 328.0
+    output = "DP-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "media_player"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 96.0
+    box_width = 336.0
+    cx = 960.0
+    cy = 100.0
+    output = "DP-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "weather"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000004]
+    box_height = 64.0
+    box_width = 176.0
+    cx = 1803.0
+    cy = 444.0
+    output = "DP-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "label"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        opacity = 1.0
+        title = "Artix btw"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000006]
+    box_height = 112.0
+    box_width = 192.0
+    cx = 1795.0
+    cy = 868.0
+    output = "DP-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
+        stat = "cpu_usage"
+        stat2 = "cpu_temp"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000007]
+    box_height = 128.0
+    box_width = 288.0
+    cx = 1760.0
+    cy = 1004.0
+    output = "DP-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000007.settings]
+        bands = 32
+        show_when_idle = true
+
+[dock]
+background_opacity = 0.32000000000000001
+border = "outline_variant"
+border_width = 1.0
+enabled = true
+radius = 20
+reserve_space = false
+shadow = true
+show_dots = true
+smart_auto_hide = true
+
+[hot_corners]
+enabled = true
+
+    [hot_corners.bottom_left]
+    action = "launcher"
+
+[location]
+auto_locate = true
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-clock@DP-2", "lockscreen-clock@HDMI-A-2", "lockscreen-login-box@winit", "lockscreen-login-box@DP-2", "lockscreen-login-box@HDMI-A-2" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = false
+
+    [lockscreen_widgets.widget."lockscreen-clock@DP-2"]
+    box_height = 176.0
+    box_width = 420.0
+    cx = 960.0
+    cy = 240.0
+    output = "DP-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+    [lockscreen_widgets.widget."lockscreen-clock@HDMI-A-2"]
+    box_height = 176.0
+    box_width = 420.0
+    cx = 960.0
+    cy = 240.0
+    output = "HDMI-A-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 640.0
+    cx = 960.0
+    cy = 860.0
+    output = "DP-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.45
+        background_radius = 20.0
+        center_password_text = true
+        input_opacity = 0.85
+        input_radius = 12.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2"]
+    box_height = 196.0
+    box_width = 640.0
+    cx = 960.0
+    cy = 860.0
+    output = "HDMI-A-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.45
+        background_radius = 20.0
+        center_password_text = true
+        input_opacity = 0.85
+        input_radius = 12.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@winit"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 470.0
+    cy = 836.0
+    output = "winit"
+    placement_height = 1018.0
+    placement_width = 939.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@winit".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[plugins]
+enabled = []
+
+[shell]
+app_icon_color = "secondary"
+app_icon_colorize = true
+avatar_path = "/home/node/Документы/photo_2026-11-02_00-14-55.jpg"
+font_family = "Pixeloid Sans"
+popup_borders = true
+popup_shadows = true
+settings_window_translucent = true
+
+    [shell.animation]
+    speed = 0.65000000968575478
+
+    [shell.launcher]
+    app_grid = true
+
+    [shell.panel]
+    borders = true
+    launcher_position = "bottom_left"
+    shadow = true
+    transparency_mode = "glass"
+
+    [shell.screenshot]
+    remember_last_region = true
+
+    [shell.shadow]
+    alpha = 0.45000000000000001
+    direction = "down"
+
+[theme]
+builtin = "Rosé Pine"
+community_palette = "Gruvbox Material Hard"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+
+    [theme.templates]
+    builtin_ids = [ "niri", "gtk3", "gtk4", "qt", "kcolorscheme", "kitty", "btop" ]
+    community_ids = [ "antigravity" ]
+
+[wallpaper.default]
+path = "/home/node/Изображения/Gemini_Generated_Image_8lzpla8lzpla8lzp.jpg"
+
+[wallpaper.last]
+path = "/home/node/Изображения/Gemini_Generated_Image_8lzpla8lzpla8lzp.jpg"
+
+[wallpaper.monitors.DP-2]
+path = "/home/node/Изображения/Gemini_Generated_Image_8lzpla8lzpla8lzp.jpg"
+
+[wallpaper.monitors.HDMI-A-2]
+path = "/home/node/Изображения/Gemini_Generated_Image_8lzpla8lzpla8lzp.jpg"

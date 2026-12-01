@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Noctalia
+Description=Material You glass LUKS splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/noctalia
+ScriptFile=/usr/share/plymouth/themes/noctalia/noctalia.script

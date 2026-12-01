@@ -1,0 +1,21 @@
+# Базовая среда Niri + Noctalia + терминал
+niri
+noctalia
+kitty
+zsh
+fastfetch
+btop
+xwayland-satellite
+xdg-desktop-portal-gnome
+gnome-keyring
+polkit-gnome
+network-manager-applet
+pavucontrol
+plymouth
+lightdm-dinit
+lightdm-gtk-greeter
+xcursor-premium
+noto-fonts
+noto-fonts-cjk
+ttf-roboto
+ttf-roboto-mono
